@@ -3,13 +3,14 @@ import PropTypes from 'prop-types'
 import { useFormik } from 'formik';
 import  ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
+import { useSelector } from 'react-redux';
 
 function FormPost(props: any) {
   const [content,setContent] = useState('');
   const [image,setImage] = useState(null);
   const formik = useFormik({
     initialValues: {
-      title: '',
+      title: ''
     },
     onSubmit: (values,{resetForm}) => {
        props.handleSubmit({...values,content,image})
@@ -30,7 +31,7 @@ function FormPost(props: any) {
       <div className="row">
         <div className="col-lg-4 col-md-4 col-sm-12 ">
           <div className="wrap_email_post">
-          <img className="img-rounded img_preview_post" width={'200'} height={'250'} src= {image ? URL.createObjectURL(image) : ''}
+          <img className="img-rounded img_preview_post" width={'200'} height={'250'} src= {image ? URL.createObjectURL(image) : '/images/upload-cloud.png' }
            onChange={formik.handleChange}/>
           </div>
         </div>
@@ -39,7 +40,7 @@ function FormPost(props: any) {
             <label className="label_form_add_post" htmlFor="content_post">Display name</label>
             <input id="content_post" className="form-control"
              name="title"
-             value={formik.values.title}
+               value={formik.values.title}
              onChange={formik.handleChange}
               type="text" />
           </div>
@@ -68,7 +69,11 @@ function FormPost(props: any) {
 }
 
 FormPost.propTypes = {
-  handleSubmit : PropTypes.func
+  handleSubmit : PropTypes.func,
+  data: PropTypes.object
+}
+FormPost.defaultProps={
+  data: null
 }
 
 export default FormPost
